@@ -1,5 +1,5 @@
 import { app } from "./index";
-import { getEnv } from "./runtime";
+import { ConfigError, getEnv } from "./runtime";
 
 /**
  * Behind Vercel's proxy the function sees plain http. Restore the public scheme so that the
@@ -19,4 +19,13 @@ const withPublicScheme = (req: Request): Request => {
   } as RequestInit);
 };
 
-export const handleRequest = async (req: Request): Promise<Response> => app.fetch(withPublicScheme(req), await getEnv());
+export const handleRequest = async (req: Request): Promise<Response> => {
+  try {
+    return await app.fetch(withPublicScheme(req), await getEnv());
+  } catch (e) {
+    // Anything thrown before the app runs would otherwise become an empty 500 ("Request failed" in the UI).
+    console.error("Request could not be handled", e instanceof Error ? e.message : e);
+    const error = e instanceof ConfigError ? e.message : "The server could not start. Check the deployment logs.";
+    return Response.json({ error }, { status: 503, headers: { "Cache-Control": "no-store" } });
+  }
+};
