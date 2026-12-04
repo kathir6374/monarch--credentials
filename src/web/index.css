@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Monochrome theme: every colour is a neutral grey. Token names are kept so
+     components don't change; status meaning comes from icons, labels and style. */
+  --color-navy: #0a0a0a;
+  --color-royal: #111111;
+  --color-royal-dark: #333333;
+  --color-tint: #f2f2f2;
+  --color-gold: #9e9e9e;
+  --color-ink: #171717;
+  --color-muted: #666666;
+  --color-line: #e5e5e5;
+  --color-surface: #f7f7f7;
+  --color-ok: #171717;
+  --color-ok-bg: #f2f2f2;
+  --color-bad: #000000;
+  --color-bad-bg: #e6e6e6;
+  --color-warn: #404040;
+  --color-warn-bg: #f2f2f2;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 16px rgb(0 0 0 / 0.06);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.05), 0 12px 32px rgb(0 0 0 / 0.1);
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3 { color: var(--color-navy); letter-spacing: -0.02em; text-wrap: balance; }
+p { text-wrap: pretty; }
+.tabular { font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 2px solid var(--color-royal); outline-offset: 2px; border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 0.4s ease-out both; }
